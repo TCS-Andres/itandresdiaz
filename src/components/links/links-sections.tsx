@@ -235,6 +235,44 @@ export function CallCard() {
   );
 }
 
+/** The 8-System Audit, which runs on this site at /audit. */
+export function AuditCard() {
+  const a = links.audit;
+
+  return (
+    <LinkCard
+      id={a.id}
+      tone="brand"
+      icon={<TargetIcon className="h-[18px] w-[18px]" />}
+      eyebrow={a.eyebrow}
+      title={a.title}
+    >
+      <CardLede strong={a.ledeStrong} rest={a.lede} />
+
+      <ul className="mt-4 flex flex-wrap gap-2">
+        {a.items.map((label) => (
+          <li
+            key={label}
+            className="flex items-center gap-1.5 rounded-full bg-[#E6EEFC] py-1.5 pl-2 pr-3 text-[13px] font-semibold text-navy ring-1 ring-sky/20"
+          >
+            <CheckIcon className="h-[14px] w-[14px] text-sky" />
+            {label}
+          </li>
+        ))}
+      </ul>
+
+      <a
+        href={a.href}
+        className="shimmer mt-5 flex w-full items-center justify-center gap-2 rounded-full py-3.5 font-display text-[15px] font-bold text-navy transition-transform duration-200 [--bg:#F28D3D] [--shimmer-color:#FFFFFF] hover:-translate-y-0.5 active:scale-[0.98]"
+      >
+        <ShimmerLayers />
+        {a.cta}
+        <ArrowRightIcon className="h-4 w-4" />
+      </a>
+    </LinkCard>
+  );
+}
+
 export function GuideCard() {
   const g = links.guide;
 

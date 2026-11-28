@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { CalendlyButton } from "@/components/calendly-button";
-import { nav, site } from "@/lib/site";
+import { nav, site, audit } from "@/lib/site";
 
 const SECTION_IDS = nav.map((item) => item.href.slice(1));
 
@@ -185,6 +185,9 @@ export function SiteNav() {
         </nav>
 
         <div className="flex items-center gap-3">
+          <a href={audit.href} className="btn-ghost-dark hidden min-h-[44px] !px-5 !py-2.5 !text-sm md:inline-flex">
+            {audit.navLabel}
+          </a>
           <CalendlyButton className="btn-primary hidden min-h-[44px] !px-6 !py-2.5 !text-sm sm:inline-flex">
             Book a call
           </CalendlyButton>
@@ -257,7 +260,10 @@ export function SiteNav() {
               </a>
             );
           })}
-          <CalendlyButton onClick={() => setOpen(false)} className="btn-primary mt-3 w-full">
+          <a href={audit.href} className="btn-ghost-dark mt-3 w-full">
+            {audit.heroLabel}
+          </a>
+          <CalendlyButton onClick={() => setOpen(false)} className="btn-primary mt-2 w-full">
             Book a call
           </CalendlyButton>
         </nav>

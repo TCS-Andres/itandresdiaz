@@ -65,6 +65,15 @@ export const hero = {
   ],
 };
 
+/** The 8-System Audit, served at /audit (see next.config.js). */
+export const audit = {
+  href: "/audit",
+  navLabel: "Free audit",
+  heroBadge: "New",
+  heroLabel: "Take the free 8-System Audit",
+  heroNote: "3 minutes to find what is costing you the most",
+};
+
 export const nav = [
   { label: "About me", href: "#about" },
   { label: "What I do", href: "#services" },

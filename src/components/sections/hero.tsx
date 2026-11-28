@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { CalendlyButton } from "@/components/calendly-button";
 import { CheckIcon } from "@/components/icons";
-import { hero, site } from "@/lib/site";
+import { audit, hero, site } from "@/lib/site";
 
 export function Hero() {
   return (
@@ -64,6 +64,22 @@ export function Hero() {
               {hero.secondaryCta}
             </a>
           </div>
+
+          <a
+            href={audit.href}
+            className="group mt-5 inline-flex max-w-full items-center gap-3 rounded-full border border-white/15 bg-white/[0.06] py-1.5 pl-1.5 pr-4 text-left transition-colors hover:border-orange/60 hover:bg-white/10"
+          >
+            <span className="rounded-full bg-orange px-2.5 py-1 font-display text-[11px] font-bold uppercase tracking-wide text-navy">
+              {audit.heroBadge}
+            </span>
+            <span className="min-w-0 text-sm leading-snug">
+              <span className="font-semibold text-white">{audit.heroLabel}</span>
+              <span className="hidden text-white/60 sm:inline">: {audit.heroNote}</span>
+            </span>
+            <span aria-hidden="true" className="text-orange transition-transform duration-200 group-hover:translate-x-1">
+              &rarr;
+            </span>
+          </a>
 
           <ul className="mt-8 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-x-6">
             {hero.proof.map((item) => (

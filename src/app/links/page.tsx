@@ -3,6 +3,7 @@ import { CalendlyDialog } from "@/components/calendly-button";
 import { FloatingCta } from "@/components/links/floating-cta";
 import {
   AiCard,
+  AuditCard,
   CallCard,
   GUIDE_FORM_ID,
   MarketingCard,
@@ -63,6 +64,7 @@ export default function LinksPage() {
           <SectionTabs tabs={TABS} />
           <div className="mt-4 grid gap-4">
             <CallCard />
+            <AuditCard />
             <AiCard />
             <MarketingCard />
             <WorkCard />

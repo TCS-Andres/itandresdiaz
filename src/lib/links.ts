@@ -68,6 +68,18 @@ export const links = {
     note: summit.session.note,
   },
 
+  /** The 8-System Audit, served on this site at /audit. */
+  audit: {
+    id: "audit",
+    eyebrow: "Free · 3 min · Online",
+    title: { before: "Find what is ", ink: "costing you", after: " the most." },
+    ledeStrong: "A free 8-System Audit, written for your industry.",
+    lede: " See which systems run on their own, which still run on you, and where AI can help.",
+    items: ["16 quick questions", "Your bottleneck, named", "What it could cost"],
+    cta: "Take the free audit",
+    href: "/audit",
+  },
+
   guide: {
     id: "guide",
     tab: "Guide",

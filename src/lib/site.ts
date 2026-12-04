@@ -34,7 +34,7 @@ export const site = {
   url: "https://www.itsandresdiaz.com",
   social: {
     instagram: "https://instagram.com/mycreativestrategist",
-    linkedin: "https://linkedin.com/in/andresdiazmiami",
+    linkedin: "https://www.linkedin.com/in/andresediaz/",
   },
   metaTitle: "Andres Diaz | Marketing Strategy and AI for Growing Businesses",
   metaDescription:

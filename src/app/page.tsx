@@ -6,6 +6,7 @@ import { Gap } from "@/components/sections/gap";
 import { About } from "@/components/sections/about";
 import { Services } from "@/components/sections/services";
 import { MasterBrain } from "@/components/sections/master-brain";
+import { Testimonials } from "@/components/sections/testimonials";
 import { Paths } from "@/components/sections/paths";
 import { Process } from "@/components/sections/process";
 import { Guide } from "@/components/sections/guide";
@@ -71,6 +72,7 @@ export default function Page() {
         <About />
         <Services />
         <MasterBrain />
+        <Testimonials />
         <Paths />
         <Process />
         <Guide />

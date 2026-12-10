@@ -2,14 +2,15 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { CalendlyButton } from "@/components/calendly-button";
-import { nav, site, audit } from "@/lib/site";
+import { nav, navHref, site, audit } from "@/lib/site";
 
 const SECTION_IDS = nav.map((item) => item.href.slice(1));
 
 /** A section counts as current once its top passes this share of the viewport. */
 const SPY_LINE = 0.4;
 
-type Pill = { left: number; width: number } | null;
+/** Where a link sits in the nav, and its side padding (the underline spans the text only). */
+type Pill = { left: number; width: number; pad: number } | null;
 
 /**
  * Fixed header with a scroll-spy underline and a reading progress bar.
@@ -17,7 +18,11 @@ type Pill = { left: number; width: number } | null;
  * and the progress bar follows Motion Primitives' Scroll Progress, both
  * rebuilt on plain transforms so the header needs no animation library.
  */
-export function SiteNav() {
+export function SiteNav({ current }: { current?: string } = {}) {
+  // On a page of its own (`current`), the links lead back to the home page's
+  // sections and the scroll spy rests on that page's own nav item.
+  const home = !current;
+  const pageId = nav.find((item) => item.page === current)?.href.slice(1) ?? null;
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string | null>(null);
@@ -43,15 +48,20 @@ export function SiteNav() {
         progressRef.current.style.transform = `scaleX(${p})`;
       }
 
+      if (!home) {
+        setActive(pageId);
+        return;
+      }
+
       // The last nav section whose top has crossed the spy line is current.
       // At the very bottom, the final section wins even if it is short.
-      let current: string | null = null;
+      let section: string | null = null;
       for (const id of SECTION_IDS) {
         const el = document.getElementById(id);
-        if (el && el.getBoundingClientRect().top <= vh * SPY_LINE) current = id;
+        if (el && el.getBoundingClientRect().top <= vh * SPY_LINE) section = id;
       }
-      if (max > 0 && y >= max - 4) current = SECTION_IDS[SECTION_IDS.length - 1];
-      setActive(current);
+      if (max > 0 && y >= max - 4) section = SECTION_IDS[SECTION_IDS.length - 1];
+      setActive(section);
     };
 
     const schedule = () => {
@@ -66,11 +76,13 @@ export function SiteNav() {
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
     };
-  }, []);
+  }, [home, pageId]);
 
   const measure = useCallback((id: string | null): Pill => {
     const link = id ? linkRefs.current[id] : null;
-    return link ? { left: link.offsetLeft, width: link.offsetWidth } : null;
+    return link
+      ? { left: link.offsetLeft, width: link.offsetWidth, pad: parseFloat(getComputedStyle(link).paddingLeft) || 0 }
+      : null;
   }, []);
 
   // Measure before paint so the underline never flashes at a stale position.
@@ -118,9 +130,9 @@ export function SiteNav() {
           : "border-b border-transparent bg-transparent"
       }`}
     >
-      <div className="container flex h-[72px] items-center justify-between gap-6">
+      <div className="container flex h-[72px] items-center justify-between gap-4 xl:gap-6">
         <a
-          href="#top"
+          href={home ? "#top" : "/"}
           className="flex min-h-[44px] shrink-0 items-center"
           aria-label={`${site.name}, home`}
         >
@@ -154,8 +166,8 @@ export function SiteNav() {
             aria-hidden="true"
             className="pointer-events-none absolute bottom-1.5 left-0 h-[2px] rounded-full bg-orange transition-[transform,width,opacity] duration-500 ease-[cubic-bezier(.22,1,.36,1)]"
             style={{
-              width: activePill ? activePill.width - 28 : 0,
-              transform: `translateX(${(activePill?.left ?? 0) + 14}px)`,
+              width: activePill ? activePill.width - activePill.pad * 2 : 0,
+              transform: `translateX(${(activePill?.left ?? 0) + (activePill?.pad ?? 0)}px)`,
               opacity: activePill ? 1 : 0,
             }}
           />
@@ -169,12 +181,12 @@ export function SiteNav() {
                 ref={(node) => {
                   linkRefs.current[id] = node;
                 }}
-                href={item.href}
-                aria-current={isActive ? "location" : undefined}
+                href={navHref(item, current)}
+                aria-current={isActive ? (home ? "location" : "page") : undefined}
                 onMouseEnter={() => setHovered(id)}
                 onFocus={() => setHovered(id)}
                 onBlur={() => setHovered(null)}
-                className={`relative inline-flex min-h-[44px] items-center px-3.5 font-display text-[15px] font-semibold transition-colors duration-200 xl:px-4 ${
+                className={`relative inline-flex min-h-[44px] items-center whitespace-nowrap px-2 font-display text-[14px] font-semibold transition-colors duration-200 xl:px-3.5 xl:text-[15px] ${
                   isActive ? "text-white" : "text-white/70 hover:text-white"
                 }`}
               >
@@ -248,9 +260,9 @@ export function SiteNav() {
             return (
               <a
                 key={item.href}
-                href={item.href}
+                href={navHref(item, current)}
                 onClick={() => setOpen(false)}
-                aria-current={isActive ? "location" : undefined}
+                aria-current={isActive ? (home ? "location" : "page") : undefined}
                 className={`flex items-center justify-between rounded-lg px-2 py-3 font-display text-lg font-semibold transition-colors hover:bg-white/5 hover:text-white ${
                   isActive ? "text-white" : "text-white/75"
                 }`}

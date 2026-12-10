@@ -251,3 +251,16 @@ export const CameraIcon = (p: P) => (
     <circle cx="12" cy="13" r="3" />
   </Icon>
 );
+
+export const ArrowLeftIcon = (p: P) => (
+  <Icon strokeWidth={2.5} {...p}>
+    <path d="M19 12H5M11 18l-6-6 6-6" />
+  </Icon>
+);
+
+/** Solid play triangle, nudged right so it looks centered in a round button. */
+export const PlayIcon = ({ className = "h-5 w-5", ...p }: P) => (
+  <svg viewBox="0 0 24 24" className={className} aria-hidden="true" {...p}>
+    <path d="M8.5 5.6v12.8a1 1 0 0 0 1.52.85l10.2-6.4a1 1 0 0 0 0-1.7l-10.2-6.4A1 1 0 0 0 8.5 5.6z" fill="currentColor" />
+  </svg>
+);

@@ -74,14 +74,28 @@ export const audit = {
   heroNote: "3 minutes to find what is costing you the most",
 };
 
-export const nav = [
+/**
+ * Header and footer links. `href` is a section on the home page. An item with
+ * `page` also has a page of its own: on that page the link points there and
+ * shows as current. Order must follow the page, for the scroll spy.
+ */
+export type NavItem = { label: string; href: string; page?: string };
+
+export const nav: NavItem[] = [
   { label: "About me", href: "#about" },
   { label: "What I do", href: "#services" },
+  { label: "Testimonials", href: "#testimonials", page: "/testimonials" },
   { label: "How it works", href: "#process" },
   { label: "Free guide", href: "#guide" },
   { label: "FAQ", href: "#faq" },
   { label: "Contact", href: "#contact" },
 ];
+
+/** Where a nav link points: its section on the home page, or from another page, back to it. */
+export function navHref(item: NavItem, current?: string) {
+  if (!current) return item.href;
+  return item.page === current ? item.page : `/${item.href}`;
+}
 
 export const industries = [
   "Home services",

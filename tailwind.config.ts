@@ -65,10 +65,21 @@ const config: Config = {
           "0%": { transform: "translateX(0)" },
           "100%": { transform: "translateX(-50%)" },
         },
+        "fade-in": {
+          "0%": { opacity: "0" },
+          "100%": { opacity: "1" },
+        },
+        // The video player's entrance, after Magic UI's Hero Video Dialog on 21st.dev.
+        "pop-in": {
+          "0%": { opacity: "0", transform: "scale(0.6)" },
+          "100%": { opacity: "1", transform: "scale(1)" },
+        },
       },
       animation: {
         "fade-up": "fade-up .7s cubic-bezier(.22,1,.36,1) forwards",
         marquee: "marquee 40s linear infinite",
+        "fade-in": "fade-in .35s ease-out both",
+        "pop-in": "pop-in .5s cubic-bezier(.34,1.56,.64,1) both",
       },
     },
   },

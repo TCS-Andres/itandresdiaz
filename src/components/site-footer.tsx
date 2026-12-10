@@ -1,6 +1,6 @@
-import { nav, site } from "@/lib/site";
+import { nav, navHref, site } from "@/lib/site";
 
-export function SiteFooter() {
+export function SiteFooter({ current }: { current?: string } = {}) {
   return (
     <footer className="border-t border-white/10 bg-navy-600 py-12 text-white">
       <div className="container">
@@ -23,7 +23,7 @@ export function SiteFooter() {
             {nav.map((item) => (
               <a
                 key={item.href}
-                href={item.href}
+                href={navHref(item, current)}
                 className="inline-flex min-h-[44px] items-center font-display text-[15px] font-semibold text-white/60 transition-colors hover:text-orange"
               >
                 {item.label}

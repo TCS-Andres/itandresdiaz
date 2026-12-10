@@ -7,9 +7,13 @@
  *   truth is `Skool Community/Community Content.md`. When a course, price or call
  *   time changes in Skool, change it here the same day.
  * - Review quotes are word for word from the Sales Practice Lab feedback form
- *   (Dec 7 2026, 15 responses, average 4.9). Trim with "...", fix capital letters
- *   only, and put any word that had to change in [brackets]. Never reword a quote
- *   and never change a rating.
+ *   (Dec 7 2026, 15 responses). Trim with "...", fix capital letters only, and put
+ *   any word that had to change in [brackets]. Never reword a quote and never
+ *   change a rating.
+ * - The page shows the 14 five-star ratings. One response rated it 3 with
+ *   "nothing" to change; Andres believes it was a mis-click and asked to leave it
+ *   out (Dec 10 2026). So the copy counts 14 ratings and never says "all" or
+ *   "every attendee".
  * - Reviewers show as first name plus last initial, the way they typed it on the
  *   form. Anyone who left the name blank is "Workshop attendee".
  * - No em dashes, and never promise results.
@@ -62,8 +66,8 @@ export const hero = {
   lede: "A community for small and micro business owners. Step-by-step lessons, my prompts and AI skills, and live calls with me twice a month, so you save time, save money and grow your business.",
   primary: "Start your 7-day free trial",
   secondary: "See what's inside",
-  rating: "4.9 out of 5",
-  ratingNote: "from 15 owners at my last workshop",
+  rating: "5 out of 5",
+  ratingNote: "from 14 owners at my last workshop",
   price: (offer: Offer) =>
     offer.founding
       ? `$${pricing.founding}/month founding price when you join by December 31`
@@ -243,11 +247,10 @@ export type Review = { name: string; quote: string };
 
 export const reviews = {
   eyebrow: "Reviews",
-  title: "Rated 4.9 out of 5.",
-  lede: "After my Sales Practice Lab workshop on December 7, 15 business owners rated the session and 14 of them gave it 5 stars. Here's what they wrote, word for word.",
-  average: "4.9",
-  count: 15,
-  fiveStar: 14,
+  title: "Rated 5 out of 5.",
+  lede: "After my Sales Practice Lab workshop on December 7, 14 business owners gave the session 5 out of 5 stars. Here's what they wrote, word for word.",
+  average: "5.0",
+  count: 14,
   source: "Sales Practice Lab, Dec 2026",
   items: [
     {
@@ -406,6 +409,6 @@ export const teaser = {
   points: ["The 90-Day Zero to Hero Challenge", "14 courses and 85 lessons", "Live calls twice a month"],
   primary: "See what's inside",
   secondary: "Join on Skool",
-  rating: "4.9 out of 5 from my last workshop",
+  rating: "5 out of 5 from 14 owners at my last workshop",
   covers: ["/education/master-brain.jpg", "/education/sales-agent.jpg", "/education/challenge.jpg"],
 };

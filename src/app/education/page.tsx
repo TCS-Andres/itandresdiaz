@@ -410,8 +410,8 @@ export default function EducationPage() {
                   <div>
                     <Stars className="h-5 w-5" />
                     <p className="mt-2 text-[15px] leading-snug text-navy-400">
-                      <span className="font-bold text-navy">out of 5</span> from {reviews.count} ratings.{" "}
-                      {reviews.fiveStar} of {reviews.count} gave it 5 stars.
+                      <span className="font-bold text-navy">out of 5</span> from {reviews.count} five-star
+                      ratings at my last workshop.
                     </p>
                   </div>
                 </div>

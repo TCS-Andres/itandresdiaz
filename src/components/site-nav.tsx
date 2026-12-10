@@ -18,7 +18,14 @@ type Pill = { left: number; width: number; pad: number } | null;
  * and the progress bar follows Motion Primitives' Scroll Progress, both
  * rebuilt on plain transforms so the header needs no animation library.
  */
-export function SiteNav({ current }: { current?: string } = {}) {
+export function SiteNav({
+  current,
+  cta,
+}: {
+  current?: string;
+  /** Replaces "Book a call" as the main header button, e.g. the join link on /education. */
+  cta?: { href: string; label: string };
+} = {}) {
   // On a page of its own (`current`), the links lead back to the home page's
   // sections and the scroll spy rests on that page's own nav item.
   const home = !current;
@@ -186,7 +193,7 @@ export function SiteNav({ current }: { current?: string } = {}) {
                 onMouseEnter={() => setHovered(id)}
                 onFocus={() => setHovered(id)}
                 onBlur={() => setHovered(null)}
-                className={`relative inline-flex min-h-[44px] items-center whitespace-nowrap px-2 font-display text-[14px] font-semibold transition-colors duration-200 xl:px-3.5 xl:text-[15px] ${
+                className={`relative inline-flex min-h-[44px] items-center whitespace-nowrap px-2 font-display text-[14px] font-semibold transition-colors duration-200 ${
                   isActive ? "text-white" : "text-white/70 hover:text-white"
                 }`}
               >
@@ -197,12 +204,19 @@ export function SiteNav({ current }: { current?: string } = {}) {
         </nav>
 
         <div className="flex items-center gap-3">
-          <a href={audit.href} className="btn-ghost-dark hidden min-h-[44px] !px-5 !py-2.5 !text-sm md:inline-flex">
+          {/* With eight nav links there's no room for both buttons from 1024 to 1279px, so the audit button steps aside there. */}
+          <a href={audit.href} className="btn-ghost-dark hidden min-h-[44px] whitespace-nowrap !px-5 !py-2.5 !text-sm md:inline-flex lg:hidden xl:inline-flex">
             {audit.navLabel}
           </a>
-          <CalendlyButton className="btn-primary hidden min-h-[44px] !px-6 !py-2.5 !text-sm sm:inline-flex">
-            Book a call
-          </CalendlyButton>
+          {cta ? (
+            <a href={cta.href} className="btn-primary hidden min-h-[44px] whitespace-nowrap !px-6 !py-2.5 !text-sm sm:inline-flex">
+              {cta.label}
+            </a>
+          ) : (
+            <CalendlyButton className="btn-primary hidden min-h-[44px] whitespace-nowrap !px-6 !py-2.5 !text-sm sm:inline-flex">
+              Book a call
+            </CalendlyButton>
+          )}
 
           <button
             type="button"
@@ -251,7 +265,7 @@ export function SiteNav({ current }: { current?: string } = {}) {
       <div
         id="mobile-nav"
         className={`overflow-hidden border-t border-white/10 bg-navy transition-[max-height] duration-300 lg:hidden ${
-          open ? "max-h-[460px]" : "max-h-0 border-t-transparent"
+          open ? "max-h-[calc(100dvh-72px)] overflow-y-auto" : "max-h-0 border-t-transparent"
         }`}
       >
         <nav className="container flex flex-col gap-1 py-5" aria-label="Mobile">
@@ -275,9 +289,15 @@ export function SiteNav({ current }: { current?: string } = {}) {
           <a href={audit.href} className="btn-ghost-dark mt-3 w-full">
             {audit.heroLabel}
           </a>
-          <CalendlyButton onClick={() => setOpen(false)} className="btn-primary mt-2 w-full">
-            Book a call
-          </CalendlyButton>
+          {cta ? (
+            <a href={cta.href} onClick={() => setOpen(false)} className="btn-primary mt-2 w-full">
+              {cta.label}
+            </a>
+          ) : (
+            <CalendlyButton onClick={() => setOpen(false)} className="btn-primary mt-2 w-full">
+              Book a call
+            </CalendlyButton>
+          )}
         </nav>
       </div>
     </header>

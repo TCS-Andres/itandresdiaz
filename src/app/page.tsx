@@ -7,6 +7,7 @@ import { About } from "@/components/sections/about";
 import { Services } from "@/components/sections/services";
 import { MasterBrain } from "@/components/sections/master-brain";
 import { Testimonials } from "@/components/sections/testimonials";
+import { Education } from "@/components/sections/education";
 import { Follow } from "@/components/sections/follow";
 import { Paths } from "@/components/sections/paths";
 import { Process } from "@/components/sections/process";
@@ -74,6 +75,7 @@ export default function Page() {
         <Services />
         <MasterBrain />
         <Testimonials />
+        <Education />
         <Follow />
         <Paths />
         <Process />

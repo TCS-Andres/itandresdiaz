@@ -400,3 +400,46 @@ html:has(.links-page) {
   .shimmer-spark-wrap { display: none; }
   .ink-reveal { transition: none; background-size: 100% 0.1em; }
 }
+
+/* ------------------------------------------------------------------ */
+/* /education: review wall                                             */
+/* After the Testimonials Vertical Marquee (scrollxui) on 21st.dev.    */
+/* Each column holds its cards twice and slides by exactly half.       */
+/* ------------------------------------------------------------------ */
+
+.review-wall {
+  height: 640px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+}
+
+.review-track {
+  animation: review-scroll 48s linear infinite;
+  will-change: transform;
+}
+
+.review-reverse {
+  animation-direction: reverse;
+}
+
+.review-wall:hover .review-track,
+.review-wall:focus-within .review-track,
+.review-wall[data-paused] .review-track {
+  animation-play-state: paused;
+}
+
+@keyframes review-scroll {
+  to { transform: translateY(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .review-wall {
+    height: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .review-track { animation: none !important; }
+  .review-dup,
+  .review-toggle { display: none; }
+}

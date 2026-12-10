@@ -1,4 +1,7 @@
-import { nav, navHref, site } from "@/lib/site";
+import { InstagramIcon, LinkedInIcon } from "@/components/icons";
+import { follow, nav, navHref, site } from "@/lib/site";
+
+const SOCIAL_ICONS = { linkedin: LinkedInIcon, instagram: InstagramIcon };
 
 export function SiteFooter({ current }: { current?: string } = {}) {
   return (
@@ -17,6 +20,23 @@ export function SiteFooter({ current }: { current?: string } = {}) {
             <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-white/55">
               {site.footerTagline}
             </p>
+            <div className="mt-5 flex gap-3">
+              {follow.accounts.map((account) => {
+                const Icon = SOCIAL_ICONS[account.key];
+                return (
+                  <a
+                    key={account.key}
+                    href={account.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${account.cta} (opens in a new tab)`}
+                    className="grid h-11 w-11 place-items-center rounded-full border border-white/15 text-white/70 transition-colors hover:border-orange hover:text-orange"
+                  >
+                    <Icon className="h-[18px] w-[18px]" />
+                  </a>
+                );
+              })}
+            </div>
           </div>
 
           <nav className="flex flex-wrap gap-x-7 gap-y-1 lg:gap-y-3" aria-label="Footer">

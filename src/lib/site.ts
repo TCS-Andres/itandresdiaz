@@ -97,6 +97,37 @@ export function navHref(item: NavItem, current?: string) {
   return item.page === current ? item.page : `/${item.href}`;
 }
 
+/**
+ * "Follow along": the two places Andres most wants people to follow him. These
+ * are his personal profiles (the same ones as /links and /summit), not the
+ * business Instagram in `site.social`.
+ */
+export const follow = {
+  eyebrow: "Follow along",
+  title: "Let's stay connected.",
+  lede: "I share practical marketing and AI ideas for business owners, plus what I'm building and learning along the way. Follow me so you don't miss a thing.",
+  accounts: [
+    {
+      key: "linkedin",
+      network: "LinkedIn",
+      handle: "in/andresediaz",
+      href: "https://www.linkedin.com/in/andresediaz/",
+      blurb: "Posts on strategy, marketing, and AI for growing a business.",
+      cta: "Follow on LinkedIn",
+      image: "/follow/linkedin.jpg",
+    },
+    {
+      key: "instagram",
+      network: "Instagram",
+      handle: "@itsandresediaz",
+      href: "https://www.instagram.com/itsandresediaz/",
+      blurb: "Quick tips, short videos, and a look behind the scenes.",
+      cta: "Follow on Instagram",
+      image: "/follow/instagram.jpg",
+    },
+  ],
+} as const;
+
 export const industries = [
   "Home services",
   "Professional services",

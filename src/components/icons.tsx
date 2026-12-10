@@ -264,3 +264,9 @@ export const PlayIcon = ({ className = "h-5 w-5", ...p }: P) => (
     <path d="M8.5 5.6v12.8a1 1 0 0 0 1.52.85l10.2-6.4a1 1 0 0 0 0-1.7l-10.2-6.4A1 1 0 0 0 8.5 5.6z" fill="currentColor" />
   </svg>
 );
+
+export const ArrowUpRightIcon = (p: P) => (
+  <Icon strokeWidth={2.5} {...p}>
+    <path d="M7 17 17 7M8 7h9v9" />
+  </Icon>
+);

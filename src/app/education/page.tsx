@@ -308,21 +308,21 @@ export default function EducationPage() {
             <Reveal className="mt-20">
               <h3 className="text-[1.75rem] md:text-[2.1rem]">{inside.buildsTitle}</h3>
             </Reveal>
-            <div className="mt-8 grid gap-6 md:grid-cols-2">
+            <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {inside.builds.map((build, i) => (
-                <Reveal key={build.title} delay={(i % 2) * 90}>
+                <Reveal key={build.title} delay={(i % 3) * 90}>
                   <article className="group h-full overflow-hidden rounded-3xl border border-line bg-cream shadow-soft transition-shadow duration-300 hover:shadow-elevated">
                     <div className="relative aspect-[1.94/1] overflow-hidden">
                       <Image
                         src={build.image}
                         alt=""
                         fill
-                        sizes="(min-width: 768px) 540px, 100vw"
+                        sizes="(min-width: 1024px) 380px, (min-width: 768px) 540px, 100vw"
                         className="object-cover transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.03]"
                       />
                     </div>
                     <div className="p-7">
-                      <h4 className="text-[1.35rem]">{build.title}</h4>
+                      <h4 className="text-balance text-[1.35rem]">{build.title}</h4>
                       <ul className="mt-3 flex flex-wrap gap-2">
                         {build.tags.map((tag) => (
                           <li key={tag} className="rounded-full bg-navy/[0.06] px-3 py-1 text-[13px] font-semibold text-navy-400">

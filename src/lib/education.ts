@@ -56,7 +56,7 @@ export type Offer = ReturnType<typeof offerState>;
 export const meta = {
   title: "Andres the AI Guy | The AI Community for Small Business Owners",
   description:
-    "Learn AI for your business with Andres Diaz: the 90-Day Zero to Hero Challenge, 14 courses, his prompts and AI skills, and live calls twice a month. Try it free for 7 days.",
+    "Learn AI for your business with Andres Diaz: the 90-Day Zero to Hero Challenge, 19 courses, his prompts and AI skills, and live calls twice a month. Try it free for 7 days.",
   image: { url: "/education/cover.jpg", width: 1084, height: 576, alt: "Zero to hero with AI, with Andres Diaz" },
 };
 
@@ -105,7 +105,7 @@ export const forWho = {
 export const inside = {
   eyebrow: "What you'll learn",
   title: "Your path from zero to hero.",
-  lede: "Start with the 90-Day Challenge. Then go deeper with five levels and four hands-on builds.",
+  lede: "Start with the 90-Day Challenge. Then go deeper with five levels and nine hands-on builds.",
   challenge: {
     tag: "Start here",
     title: "90-Day Zero to Hero Challenge",
@@ -174,7 +174,7 @@ export const inside = {
       body: "The 8 systems of a modern business, how to score yours, and your 90-day AI roadmap.",
     },
   ],
-  buildsTitle: "Four hands-on builds.",
+  buildsTitle: "Nine hands-on builds.",
   builds: [
     {
       title: "Build Your Master Brain",
@@ -195,10 +195,40 @@ export const inside = {
       body: "Stop posting randomly. Answer five questions and finish with a campaign book, a calendar for every week and the one number to track.",
     },
     {
-      title: "Build Your E-commerce Business",
+      title: "Build Your E‑commerce Business",
       image: "/education/ecommerce.jpg",
       tags: ["12 lessons"],
       body: "Start an online store from zero with AI at every step. It follows a real apparel brand I'm building right now, so you see every decision, not just the theory.",
+    },
+    {
+      title: "Your AI Headshot, Voice and Video Avatar",
+      image: "/education/avatar.jpg",
+      tags: ["7 lessons", "English and Spanish"],
+      body: "Professional headshots made from your real photos, a clone of your own voice and a video avatar of you. Then write and post your first 5 videos, labeled the right way.",
+    },
+    {
+      title: "Your AI Webinar Sales Funnel",
+      image: "/education/webinar.jpg",
+      tags: ["10 lessons"],
+      body: "Plan a class that teaches something useful and ends with one clear offer. Build the sign-up page, write the emails and texts, fill the seats, run it live and follow up.",
+    },
+    {
+      title: "Never Miss a Call: Your AI Receptionist",
+      image: "/education/receptionist.jpg",
+      tags: ["6 lessons"],
+      body: "Write the call script from your Master Brain, pick the right tool, set up missed-call text-back and handoffs to a real person, then test it with 20 calls before it answers for you.",
+    },
+    {
+      title: "Your AI Policy in One Afternoon",
+      image: "/education/policy.jpg",
+      tags: ["4 lessons", "Fill-in template"],
+      body: "One page of rules for your team: which tools to use, what never goes into AI and when a person checks the work. Then roll it out in a 20-minute meeting.",
+    },
+    {
+      title: "Connect Your Apps: Your First 3 Automations",
+      image: "/education/automations.jpg",
+      tags: ["6 lessons", "No code"],
+      body: "When this happens, do that. Set up a fast reply for every new lead, invoice reminders that go out on their own and a review request after every job.",
     },
   ],
 };
@@ -214,7 +244,7 @@ export const included = {
     },
     {
       key: "courses",
-      title: "14 courses, 85 lessons",
+      title: "19 courses, 118 lessons",
       body: "From your first prompt to full systems, step by step.",
       foundingNote: "Written lessons are ready now. Video lessons start in January.",
     },
@@ -335,7 +365,7 @@ export const join = {
   includesLabel: "What's included",
   includes: (offer: Offer) => [
     "Two live calls a month with me, plus every replay",
-    "14 courses and 85 lessons",
+    "19 courses and 118 lessons",
     "The 90-Day Zero to Hero Challenge",
     "My prompt library and AI skills",
     "A community of business owners learning together",
@@ -406,7 +436,7 @@ export const teaser = {
   eyebrow: "Learn AI with me",
   title: "Join my AI community.",
   lede: "My Skool community for small and micro business owners: step-by-step lessons, my prompts and AI skills, and live calls with me twice a month.",
-  points: ["The 90-Day Zero to Hero Challenge", "14 courses and 85 lessons", "Live calls twice a month"],
+  points: ["The 90-Day Zero to Hero Challenge", "19 courses and 118 lessons", "Live calls twice a month"],
   primary: "See what's inside",
   secondary: "Join on Skool",
   rating: "5 out of 5 from 14 owners at my last workshop",

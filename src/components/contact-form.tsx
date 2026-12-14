@@ -13,7 +13,8 @@ import {
 
 type Status = "idle" | "sending" | "sent" | "error";
 
-export function ContactForm() {
+/** `defaultInterest` arrives already ticked, e.g. on a service page. */
+export function ContactForm({ defaultInterest }: { defaultInterest?: string } = {}) {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
   const formRef = useRef<HTMLFormElement>(null);
@@ -240,7 +241,7 @@ export function ContactForm() {
         <div className="flex flex-wrap gap-2">
           {interests.map((t) => (
             <label key={t} className="relative">
-              <input type="radio" name="interest" value={t} className="peer sr-only" />
+              <input type="radio" name="interest" value={t} defaultChecked={t === defaultInterest} className="peer sr-only" />
               <span className="chip">{t}</span>
             </label>
           ))}

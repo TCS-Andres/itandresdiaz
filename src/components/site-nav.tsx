@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { CalendlyButton } from "@/components/calendly-button";
-import { nav, navHref, site, audit } from "@/lib/site";
+import { nav, navHref, navItemFor, site, audit } from "@/lib/site";
+import { categories, servicesIn, SERVICES_PATH } from "@/lib/services";
 
 const SECTION_IDS = nav.map((item) => item.href.slice(1));
 
@@ -29,9 +30,10 @@ export function SiteNav({
   // On a page of its own (`current`), the links lead back to the home page's
   // sections and the scroll spy rests on that page's own nav item.
   const home = !current;
-  const pageId = nav.find((item) => item.page === current)?.href.slice(1) ?? null;
+  const pageId = navItemFor(current)?.href.slice(1) ?? null;
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
   const [active, setActive] = useState<string | null>(null);
   const [hovered, setHovered] = useState<string | null>(null);
   const [activePill, setActivePill] = useState<Pill>(null);
@@ -182,7 +184,7 @@ export function SiteNav({
           {nav.map((item) => {
             const id = item.href.slice(1);
             const isActive = active === id;
-            return (
+            const link = (
               <a
                 key={item.href}
                 ref={(node) => {
@@ -193,12 +195,23 @@ export function SiteNav({
                 onMouseEnter={() => setHovered(id)}
                 onFocus={() => setHovered(id)}
                 onBlur={() => setHovered(null)}
-                className={`relative inline-flex min-h-[44px] items-center whitespace-nowrap px-2 font-display text-[14px] font-semibold transition-colors duration-200 ${
+                className={`relative inline-flex min-h-[44px] items-center gap-1 whitespace-nowrap px-2 font-display text-[14px] font-semibold transition-colors duration-200 ${
                   isActive ? "text-white" : "text-white/70 hover:text-white"
                 }`}
               >
                 {item.label}
+                {item.menu && <Chevron className="h-3.5 w-3.5 opacity-60 transition-transform duration-200 group-hover/menu:rotate-180" />}
               </a>
+            );
+            if (!item.menu) return link;
+
+            // The wrapper stays unpositioned so the link still measures against
+            // the nav for the underline; the panel hangs off the nav itself.
+            return (
+              <div key={item.href} className="group/menu">
+                {link}
+                <ServicesPanel />
+              </div>
             );
           })}
         </nav>
@@ -271,19 +284,58 @@ export function SiteNav({
         <nav className="container flex flex-col gap-1 py-5" aria-label="Mobile">
           {nav.map((item) => {
             const isActive = active === item.href.slice(1);
-            return (
+            const link = (
               <a
                 key={item.href}
                 href={navHref(item, current)}
                 onClick={() => setOpen(false)}
                 aria-current={isActive ? (home ? "location" : "page") : undefined}
-                className={`flex items-center justify-between rounded-lg px-2 py-3 font-display text-lg font-semibold transition-colors hover:bg-white/5 hover:text-white ${
+                className={`flex flex-1 items-center justify-between rounded-lg px-2 py-3 font-display text-lg font-semibold transition-colors hover:bg-white/5 hover:text-white ${
                   isActive ? "text-white" : "text-white/75"
                 }`}
               >
                 {item.label}
                 {isActive && <span className="h-1.5 w-1.5 rounded-full bg-orange" aria-hidden="true" />}
               </a>
+            );
+            if (!item.menu) return link;
+
+            return (
+              <div key={item.href}>
+                <div className="flex items-center gap-1">
+                  {link}
+                  <button
+                    type="button"
+                    onClick={() => setServicesOpen((v) => !v)}
+                    aria-expanded={servicesOpen}
+                    aria-controls="mobile-services"
+                    aria-label={servicesOpen ? "Hide the list of services" : "Show the list of services"}
+                    className="grid h-11 w-11 shrink-0 place-items-center rounded-lg text-white/75 transition-colors hover:bg-white/5 hover:text-white"
+                  >
+                    <Chevron className={`h-5 w-5 transition-transform duration-200 ${servicesOpen ? "rotate-180" : ""}`} />
+                  </button>
+                </div>
+                <div id="mobile-services" hidden={!servicesOpen} className="mb-2 ml-2 border-l border-white/10 pl-3">
+                  {categories.map((c) => (
+                    <div key={c.key} className="pt-3">
+                      <p className="eyebrow px-2 text-orange/80">{c.label}</p>
+                      {servicesIn(c.key).map((svc) => (
+                        <a
+                          key={svc.slug}
+                          href={svc.href}
+                          onClick={() => setOpen(false)}
+                          aria-current={current === svc.href ? "page" : undefined}
+                          className={`block rounded-lg px-2 py-2.5 text-[16px] transition-colors hover:bg-white/5 hover:text-white ${
+                            current === svc.href ? "font-semibold text-white" : "text-white/70"
+                          }`}
+                        >
+                          {svc.name}
+                        </a>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              </div>
             );
           })}
           <a href={audit.href} className="btn-ghost-dark mt-3 w-full">
@@ -301,5 +353,56 @@ export function SiteNav({
         </nav>
       </div>
     </header>
+  );
+}
+
+function Chevron({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <path d="m6 9 6 6 6-6" />
+    </svg>
+  );
+}
+
+/**
+ * The Services dropdown: every service, grouped. It opens on hover and on
+ * keyboard focus (CSS only), and the Services link itself still goes to /services.
+ */
+function ServicesPanel() {
+  return (
+    <div className="pointer-events-none invisible absolute left-1/2 top-full z-10 w-[860px] max-w-[calc(100vw-2rem)] -translate-x-1/2 pt-3.5 opacity-0 transition-[opacity,visibility] duration-200 group-focus-within/menu:pointer-events-auto group-focus-within/menu:visible group-focus-within/menu:opacity-100 group-hover/menu:pointer-events-auto group-hover/menu:visible group-hover/menu:opacity-100">
+      <div className="rounded-2xl border border-white/10 bg-navy p-6 shadow-[0_30px_80px_rgba(0,0,0,0.45)]">
+        <div className="grid grid-cols-4 gap-5">
+          {categories.map((c) => (
+            <div key={c.key}>
+              <a href={`${SERVICES_PATH}#${c.key}`} className="eyebrow text-orange transition-colors hover:text-gold">
+                {c.label}
+              </a>
+              <ul className="mt-3 space-y-0.5">
+                {servicesIn(c.key).map((svc) => (
+                  <li key={svc.slug}>
+                    <a href={svc.href} className="-mx-2 block rounded-lg px-2 py-2 transition-colors hover:bg-white/[0.07]">
+                      <span className="block font-display text-[14px] font-semibold leading-snug text-white">{svc.name}</span>
+                      <span className="mt-0.5 block text-[13px] leading-snug text-white/50">{svc.short}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <div className="mt-5 flex items-center justify-between gap-4 border-t border-white/10 pt-4">
+          <p className="text-[14px] text-white/55">
+            Not sure where to start?{" "}
+            <a href={audit.href} className="font-semibold text-white underline decoration-orange decoration-2 underline-offset-4 hover:text-orange">
+              Take the free 8-System Audit
+            </a>
+          </p>
+          <a href={SERVICES_PATH} className="whitespace-nowrap font-display text-[14px] font-bold text-orange hover:text-gold">
+            See all services &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
   );
 }

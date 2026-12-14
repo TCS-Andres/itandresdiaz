@@ -2,6 +2,7 @@ import { GlowBorder } from "@/components/glow-border";
 import { CheckIcon } from "@/components/icons";
 import { Reveal } from "@/components/reveal";
 import { pillars, sections } from "@/lib/site";
+import { SERVICES_PATH } from "@/lib/services";
 
 export function Services() {
   return (
@@ -36,10 +37,29 @@ export function Services() {
                     </li>
                   ))}
                 </ul>
+                <a
+                  href={pillar.href}
+                  className="group/link relative mt-6 inline-flex min-h-[44px] w-fit items-center gap-2 font-display text-[15px] font-bold text-orange-600"
+                >
+                  {pillar.cta}
+                  <span aria-hidden="true" className="transition-transform duration-200 group-hover/link:translate-x-1">
+                    &rarr;
+                  </span>
+                </a>
               </article>
             </Reveal>
           ))}
         </div>
+
+        <Reveal className="mt-12 flex flex-col items-center gap-4 text-center">
+          <a href={SERVICES_PATH} className="btn-primary group">
+            See every service
+            <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-1">
+              &rarr;
+            </span>
+          </a>
+          <p className="text-[15px] text-navy-400">Including hands-on AI training, speaking and my AI community.</p>
+        </Reveal>
       </div>
     </section>
   );

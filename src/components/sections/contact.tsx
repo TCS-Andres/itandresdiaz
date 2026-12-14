@@ -3,7 +3,21 @@ import { CalendarIcon, MailIcon } from "@/components/icons";
 import { Reveal } from "@/components/reveal";
 import { sections, site } from "@/lib/site";
 
-export function Contact() {
+/**
+ * The contact block. Service pages pass their own heading and the form option
+ * that matches the service, so the visitor doesn't have to pick it again.
+ */
+export function Contact({
+  eyebrow = sections.contact.eyebrow,
+  title = sections.contact.title,
+  lede = sections.contact.lede,
+  interest,
+}: {
+  eyebrow?: string;
+  title?: string;
+  lede?: string;
+  interest?: string;
+} = {}) {
   return (
     <section id="contact" className="relative overflow-hidden bg-navy py-20 text-white md:py-28">
       <div
@@ -14,14 +28,14 @@ export function Contact() {
 
       <div className="container relative">
         <Reveal className="mx-auto max-w-2xl text-center">
-          <p className="eyebrow text-orange">{sections.contact.eyebrow}</p>
-          <h2 className="headline mt-4">{sections.contact.title}</h2>
-          <p className="mt-5 text-lg leading-relaxed text-white/70">{sections.contact.lede}</p>
+          <p className="eyebrow text-orange">{eyebrow}</p>
+          <h2 className="headline mt-4">{title}</h2>
+          <p className="mt-5 text-lg leading-relaxed text-white/70">{lede}</p>
         </Reveal>
 
         <div className="mt-14 grid gap-8 lg:grid-cols-[1.5fr_1fr] lg:gap-12">
           <Reveal>
-            <ContactForm />
+            <ContactForm defaultInterest={interest} />
           </Reveal>
 
           <Reveal delay={110} className="flex flex-col gap-4">

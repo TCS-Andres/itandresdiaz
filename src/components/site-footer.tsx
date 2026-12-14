@@ -1,5 +1,6 @@
 import { InstagramIcon, LinkedInIcon } from "@/components/icons";
 import { follow, nav, navHref, site } from "@/lib/site";
+import { categories, servicesIn, SERVICES_PATH } from "@/lib/services";
 
 const SOCIAL_ICONS = { linkedin: LinkedInIcon, instagram: InstagramIcon };
 
@@ -51,6 +52,32 @@ export function SiteFooter({ current }: { current?: string } = {}) {
             ))}
           </nav>
         </div>
+
+        {/* Every service, so each page is one click from anywhere on the site. */}
+        <nav aria-label="Services" className="mt-10 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-white/10 pt-9 md:grid-cols-4">
+          {categories.map((c) => (
+            <div key={c.key}>
+              <a
+                href={`${SERVICES_PATH}#${c.key}`}
+                className="eyebrow text-white/40 transition-colors hover:text-orange"
+              >
+                {c.label}
+              </a>
+              <ul className="mt-3 space-y-1">
+                {servicesIn(c.key).map((svc) => (
+                  <li key={svc.slug}>
+                    <a
+                      href={svc.href}
+                      className="inline-flex min-h-[36px] items-center text-[15px] leading-snug text-white/65 transition-colors hover:text-orange"
+                    >
+                      {svc.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </nav>
 
         <div className="mt-10 flex flex-col gap-4 border-t border-white/10 pt-7 text-sm text-white/45 md:flex-row md:items-center md:justify-between">
           <p>

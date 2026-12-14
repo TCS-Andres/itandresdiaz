@@ -79,11 +79,17 @@ export const audit = {
  * `page` also has a page of its own: on that page the link points there and
  * shows as current. Order must follow the page, for the scroll spy.
  */
-export type NavItem = { label: string; href: string; page?: string };
+export type NavItem = {
+  label: string;
+  href: string;
+  page?: string;
+  /** Always opens `page`, even from the home page, and shows the services menu. */
+  menu?: boolean;
+};
 
 export const nav: NavItem[] = [
   { label: "About me", href: "#about" },
-  { label: "What I do", href: "#services" },
+  { label: "Services", href: "#services", page: "/services", menu: true },
   { label: "Testimonials", href: "#testimonials", page: "/testimonials" },
   { label: "Education", href: "#education", page: "/education" },
   { label: "How it works", href: "#process" },
@@ -94,8 +100,15 @@ export const nav: NavItem[] = [
 
 /** Where a nav link points: its section on the home page, or from another page, back to it. */
 export function navHref(item: NavItem, current?: string) {
+  if (item.menu && item.page) return item.page;
   if (!current) return item.href;
   return item.page === current ? item.page : `/${item.href}`;
+}
+
+/** The nav item a page belongs to: its own page, or a page below it (/services/...). */
+export function navItemFor(current?: string) {
+  if (!current) return undefined;
+  return nav.find((item) => item.page && (item.page === current || current.startsWith(`${item.page}/`)));
 }
 
 /**
@@ -218,6 +231,8 @@ export const pillars = [
   {
     number: "01",
     title: "Strategy",
+    href: "/services#strategy",
+    cta: "Strategy services",
     tagline: "The plan before the tactics",
     body: "We get clear on who your ideal customer is and what makes you different. Everything else is built on that.",
     items: [
@@ -230,6 +245,8 @@ export const pillars = [
   {
     number: "02",
     title: "Marketing",
+    href: "/services#marketing",
+    cta: "Marketing services",
     tagline: "The work that gets you seen",
     body: "My team runs the plan across your website, content, search, and campaigns. You stay out of the weeds.",
     items: [
@@ -242,6 +259,8 @@ export const pillars = [
   {
     number: "03",
     title: "AI Implementation",
+    href: "/services#ai",
+    cta: "AI services",
     tagline: "Systems that catch what you miss",
     body: "Where most owners feel it fastest. AI answers the calls you miss and follows up with every lead.",
     items: [
@@ -265,13 +284,19 @@ export const businessTypes = [
   "Something else",
 ];
 
-export const interests = [
-  "AI implementation, missed calls and follow up",
-  "Marketing help, ongoing support",
-  "Website or rebrand project",
-  "Fractional CMO leadership",
-  "Not sure yet, I want to talk it through",
-];
+export const interest = {
+  ai: "AI implementation, missed calls and follow up",
+  marketing: "Marketing help, ongoing support",
+  web: "Website or rebrand project",
+  strategy: "Fractional CMO or strategy",
+  crashCourse: "AI at the Table crash course",
+  speaking: "Speaking or a workshop",
+  unsure: "Not sure yet, I want to talk it through",
+} as const;
+
+export type Interest = (typeof interest)[keyof typeof interest];
+
+export const interests: Interest[] = Object.values(interest);
 
 /**
  * Engagement paths. Consultative on purpose, no figures. `interest` is the
@@ -283,14 +308,14 @@ export const paths = [
     subtitle: "A focused project",
     body: "We find where you're losing the most opportunity, usually missed calls, and build the system that closes the gap.",
     best: "Best if you want a clear win first.",
-    interest: interests[0],
+    interest: interest.ai,
   },
   {
     title: "Marketing partnership",
     subtitle: "An ongoing retainer",
     body: "I lead the plan, my team does the work, and AI is built in from day one instead of bolted on later.",
     best: "Best if marketing keeps falling to the bottom of your list.",
-    interest: interests[1],
+    interest: interest.marketing,
     featured: true,
   },
   {
@@ -298,7 +323,7 @@ export const paths = [
     subtitle: "Marketing leadership, part time",
     body: "A marketing leader at the table, without the cost of a full in house department.",
     best: "Best if you have a team but nobody directing it.",
-    interest: interests[3],
+    interest: interest.strategy,
   },
 ];
 
